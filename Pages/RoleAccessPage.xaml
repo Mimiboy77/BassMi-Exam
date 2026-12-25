@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.RoleAccessPage"
+             x:DataType="pageModels:RoleAccessPageModel"
+             Title="{Binding RoleTitle}"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource LightBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="18" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <Border BackgroundColor="#0B4A35" StrokeThickness="0" StrokeShape="RoundRectangle 22" Padding="22">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="BassMi Exam · ADMIN" FontSize="13" CharacterSpacing="1" FontAttributes="Bold" TextColor="#D6F4E6" />
+                    <Label Text="Admin dashboard" FontSize="28" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Overview and quick access to your admin workspace." FontSize="14" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="You are signed in with the correct role. The dedicated teacher workspace is still being completed." FontSize="15" TextColor="{StaticResource TextDark}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding Role}" Value="admin">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+            <Grid IsVisible="{Binding IsAdmin}" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border Style="{StaticResource CardStyle}" Padding="16"><VerticalStackLayout Spacing="4"><Label Text="Total users" FontSize="13" TextColor="{StaticResource TextMuted}" /><Label Text="{Binding TotalUsersText}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" /></VerticalStackLayout></Border>
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Padding="16"><VerticalStackLayout Spacing="4"><Label Text="Question bank" FontSize="13" TextColor="{StaticResource TextMuted}" /><Label Text="{Binding TotalQuestionsText}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" /></VerticalStackLayout></Border>
+                <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="16"><VerticalStackLayout Spacing="4"><Label Text="Completed exams" FontSize="13" TextColor="{StaticResource TextMuted}" /><Label Text="{Binding CompletedExamsText}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Primary}" /></VerticalStackLayout></Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardStyle}" Padding="16"><VerticalStackLayout Spacing="4"><Label Text="Pending mock results" FontSize="13" TextColor="{StaticResource TextMuted}" /><Label Text="{Binding PendingResultsText}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Secondary}" /></VerticalStackLayout></Border>
+            </Grid>
+
+            <VerticalStackLayout IsVisible="{Binding IsAdmin}" Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Quick actions" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="Refresh" Command="{Binding RefreshAdminDataCommand}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Button Text="Manage users · create teacher" Clicked="OnUsersClicked" Style="{StaticResource SecondaryButton}" />
+                    <Button Grid.Column="1" Text="Manage subjects" Clicked="OnSubjectsClicked" Style="{StaticResource SecondaryButton}" />
+                    <Button Grid.Row="1" Text="Question bank" Clicked="OnQuestionsClicked" Style="{StaticResource SecondaryButton}" />
+                    <Button Grid.Row="1" Grid.Column="1" Text="Manage exams" Clicked="OnExamsClicked" Style="{StaticResource SecondaryButton}" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <Border IsVisible="{Binding IsAdmin}" Style="{StaticResource CardStyle}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Mock results awaiting release" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Button Grid.Column="1" Text="View all" Clicked="OnResultsClicked" />
+                    </Grid>
+                    <Label Text="Only administrator-released results are visible to students." FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    <Label Text="{Binding PendingResultsText, StringFormat='{0} pending'}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="{StaticResource TextDark}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+            <Button Text="Sign out" Command="{Binding SignOutCommand}" IsVisible="{Binding IsAdmin}" BackgroundColor="#FEF2F2" TextColor="#B91C1C" CornerRadius="14" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             xmlns:models="clr-namespace:BassMi_Exam.Models"
+             x:Class="BassMi_Exam.Pages.SubjectCombinationPage"
+             x:DataType="pageModels:SubjectCombinationPageModel"
+             Title="Subject combination"
+             BackgroundColor="{StaticResource LightBackground}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="22" Spacing="18" MaximumWidthRequest="680" HorizontalOptions="Center">
+                <Label Text="Choose your UTME subjects" Style="{StaticResource Title1}" TextColor="{StaticResource TextDark}" />
+                <Label Text="English is compulsory. Active subjects come from the administrator's subject list. This local sample mock can only select subjects that have built-in preview content." FontSize="14" TextColor="{StaticResource TextMuted}" />
+
+                <Border Style="{StaticResource CardStyle}" Padding="16">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border WidthRequest="42" HeightRequest="42" BackgroundColor="#EAF3FF" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                            <Label Text="EN" FontSize="12" FontAttributes="Bold" TextColor="#3573B8" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Use of English" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                            <Label Text="Compulsory · always included" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Choose three more" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                    <Label Grid.Column="1" Text="{Binding SelectedSubjectCount, StringFormat='{0}/3 selected'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                </Grid>
+
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding SubjectOptions}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:SubjectCombinationOption">
+                            <Border BackgroundColor="{Binding FillColor}" Stroke="{Binding OutlineColor}" StrokeThickness="1.5" StrokeShape="RoundRectangle 14" Padding="16">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ToggleSubjectCommand, Source={RelativeSource AncestorType={x:Type pageModels:SubjectCombinationPageModel}}, x:DataType=pageModels:SubjectCombinationPageModel}" CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                                        <Label Text="{Binding Subject}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                        <Label Text="{Binding AvailabilityText}" FontSize="12" TextColor="{StaticResource TextMuted}" LineBreakMode="WordWrap" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding RecommendationLabel}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                                    <Border Grid.Column="2" WidthRequest="28" HeightRequest="28" Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 14" BackgroundColor="White" VerticalOptions="Center">
+                                        <Label Text="✓" IsVisible="{Binding IsSelected}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="{Binding StatusMessage}" FontSize="12" TextColor="{StaticResource TextMuted}" LineBreakMode="WordWrap" />
+
+                <Border BackgroundColor="#FFF8E6" Stroke="#F4D887" StrokeThickness="1" Padding="15">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="YOUR SELECTED COMBINATION" FontSize="11" CharacterSpacing="0.6" FontAttributes="Bold" TextColor="#8A5B00" />
+                        <Label Text="{Binding SelectionSummary}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Label Text="This suggestion is not an official course requirement. Check the current JAMB IBASS brochure for your course and institution before confirming your real subject combination." FontSize="12" TextColor="{StaticResource TextDark}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Grid.Row="1" Padding="16,10" ColumnDefinitions="*,*" ColumnSpacing="10" BackgroundColor="White">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+            <Button Text="Cancel" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Grid.Column="1" Text="Save combination" Command="{Binding SaveSelectionCommand}" IsEnabled="{Binding CanSaveSelection}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.ProfilePage"
+             x:DataType="pageModels:ProfilePageModel"
+             Title="Profile"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource LightBackground}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,20,20,26" Spacing="18" MaximumWidthRequest="560" HorizontalOptions="Center">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="Profile" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Label Text="{Binding ProfileSubtitle}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="⚙" Command="{Binding OpenChangePasswordCommand}" BackgroundColor="White" TextColor="{StaticResource Primary}" WidthRequest="44" HeightRequest="44" Padding="0" CornerRadius="22" VerticalOptions="Center" />
+                </Grid>
+
+                <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" Padding="18">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+                        <Grid WidthRequest="84" HeightRequest="84" VerticalOptions="Center">
+                            <Border BackgroundColor="#E6F4ED" Stroke="White" StrokeThickness="2" StrokeShape="RoundRectangle 42">
+                                <Label Text="{Binding AvatarInitial}" FontSize="31" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Border>
+                            <Image Source="{Binding AvatarImageUrl}" Aspect="AspectFill" WidthRequest="80" HeightRequest="80" IsVisible="{Binding HasAvatar}" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Image.Clip>
+                                    <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40" />
+                                </Image.Clip>
+                            </Image>
+                            <Button Text="✎" Command="{Binding ChangePhotoCommand}" SemanticProperties.Description="Choose or change optional profile photo" BackgroundColor="{StaticResource Secondary}" TextColor="{StaticResource Primary}" WidthRequest="32" HeightRequest="32" Padding="0" CornerRadius="16" HorizontalOptions="End" VerticalOptions="End" />
+                        </Grid>
+                        <VerticalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                            <Label Text="{Binding DisplayName}" FontSize="20" FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation" />
+                            <Label Text="{Binding Email}" FontSize="12" TextColor="#D8F2E6" LineBreakMode="TailTruncation" />
+                            <Border BackgroundColor="#D8F2E6" StrokeThickness="0" Padding="10,4" HorizontalOptions="Start">
+                                <Label Text="{Binding Role, StringFormat='{0}'}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+                <Label Text="{Binding AvatarHint}" FontSize="12" TextColor="{StaticResource TextMuted}" Margin="0,-12,0,0" />
+
+                <Border Style="{StaticResource CardStyle}" Padding="17">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Personal information" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Label Text="Full name" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry Text="{Binding EditableDisplayName}" Placeholder="Enter your full name" BackgroundColor="#F7F9FA" />
+                        <Label Text="Email address" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding Email}" FontSize="14" TextColor="{StaticResource TextDark}" />
+                        <Button Text="Save changes" Command="{Binding SaveProfileCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Padding="17">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Account settings" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextDark}" Margin="0,0,0,4" />
+                        <Button Text="Change password     ›" Command="{Binding OpenChangePasswordCommand}" Style="{StaticResource SecondaryButton}" HorizontalOptions="Fill" />
+                        <Button Text="Log out" Command="{Binding SignOutCommand}" BackgroundColor="#FFF0F0" TextColor="#C62828" HorizontalOptions="Fill" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+                <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="{StaticResource TextDark}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
+                <Label Text="BassMi Exam" FontSize="12" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*" Padding="6,6,6,10" ColumnSpacing="2" BackgroundColor="White" IsVisible="{Binding IsStudentNavigationVisible}">
+            <VerticalStackLayout Spacing="2" Padding="4,6" HorizontalOptions="Center"><VerticalStackLayout.GestureRecognizers><TapGestureRecognizer Tapped="OnHomeClicked" /></VerticalStackLayout.GestureRecognizers><Label Text="⌂" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /><Label Text="Home" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /></VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="4,6" HorizontalOptions="Center"><Label Text="✓" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /><Label Text="Practice" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /></VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="2" Spacing="2" Padding="4,6" HorizontalOptions="Center"><VerticalStackLayout.GestureRecognizers><TapGestureRecognizer Tapped="OnHistoryClicked" /></VerticalStackLayout.GestureRecognizers><Label Text="◷" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /><Label Text="History" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /></VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="3" Spacing="2" Padding="4,6" HorizontalOptions="Center"><VerticalStackLayout.GestureRecognizers><TapGestureRecognizer Tapped="OnNotificationsClicked" /></VerticalStackLayout.GestureRecognizers><Label Text="♢" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /><Label Text="Notifications" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" /></VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="4" Spacing="2" Padding="4,6" HorizontalOptions="Center"><Label Text="○" FontSize="21" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" /><Label Text="Profile" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" /></VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

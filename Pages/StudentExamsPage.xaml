@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.StudentExamsPage"
+             x:DataType="pageModels:StudentExamsPageModel"
+             Title="Exams"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Available exams" FontSize="28" FontAttributes="Bold" TextColor="#111827" />
+                <Label Text="Published exams are delivered online. Your answers are saved as you work; scores stay pending until an admin releases them." FontSize="14" TextColor="#6B7280" LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Continue an attempt" FontSize="20" FontAttributes="Bold" TextColor="#111827" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Refresh" Command="{Binding LoadCommand}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" />
+            </Grid>
+            <VerticalStackLayout Spacing="9" BindableLayout.ItemsSource="{Binding ActiveAttempts}">
+                <BindableLayout.EmptyView>
+                    <Label Text="You have no active exam attempts." FontSize="13" TextColor="#6B7280" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="pageModels:StudentActiveExamItem">
+                        <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="3">
+                                    <Label Text="{Binding ExamTitle}" FontSize="15" FontAttributes="Bold" TextColor="#111827" />
+                                    <Label Text="{Binding ResumeText}" FontSize="12" TextColor="#6B7280" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Resume" Command="{Binding ResumeExamCommand, Source={RelativeSource AncestorType={x:Type pageModels:StudentExamsPageModel}}, x:DataType=pageModels:StudentExamsPageModel}" CommandParameter="{Binding .}" BackgroundColor="#0F6B4C" TextColor="White" CornerRadius="14" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="Published exams" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Exams}">
+                <BindableLayout.EmptyView>
+                    <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                        <Label Text="No exams are open right now. Check again when your administrator publishes one." FontSize="14" TextColor="#6B7280" HorizontalTextAlignment="Center" />
+                    </Border>
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="pageModels:StudentAvailableExamItem">
+                        <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" TextColor="#111827" />
+                                <Label Text="{Binding DetailsText}" FontSize="12" TextColor="#0F6B4C" />
+                                <Label Text="{Binding ScheduleText}" FontSize="12" TextColor="#6B7280" />
+                                <Label Text="{Binding Description}" FontSize="13" TextColor="#374151" LineBreakMode="WordWrap" />
+                                <Button Text="Start exam" Command="{Binding StartExamCommand, Source={RelativeSource AncestorType={x:Type pageModels:StudentExamsPageModel}}, x:DataType=pageModels:StudentExamsPageModel}" CommandParameter="{Binding .}" BackgroundColor="#F5B800" TextColor="#111827" CornerRadius="14" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#B91C1C" LineBreakMode="WordWrap" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0F6B4C" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

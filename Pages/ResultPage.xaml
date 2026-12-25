@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             xmlns:models="clr-namespace:BassMi_Exam.Models"
+             x:Class="BassMi_Exam.Pages.ResultPage"
+             x:DataType="pageModels:ResultPageModel"
+             Title="Preview result"
+             BackgroundColor="{StaticResource LightBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20" VerticalOptions="Center" MaximumWidthRequest="560" HorizontalOptions="Center">
+            <Image Source="logo.svg" WidthRequest="84" HeightRequest="84" HorizontalOptions="Center" />
+            <Label Text="{Binding ResultHeading}" Style="{StaticResource Title1}" TextColor="{StaticResource TextDark}" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding ResultDescription}" FontSize="15" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
+            <Border Style="{StaticResource CardStyle}" Padding="28">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <HorizontalStackLayout IsVisible="{Binding ShowScore}" Spacing="6" HorizontalOptions="Center">
+                        <Label Text="{Binding Score}" FontSize="42" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Text="/" FontSize="34" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                        <Label Text="{Binding TotalQuestions}" FontSize="34" FontAttributes="Bold" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding AnswerSummary}" FontSize="13" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+            <VerticalStackLayout IsVisible="{Binding ShowAnswerReview}" Spacing="12">
+                <Label Text="Answer review" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding QuestionReviews}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:QuestionReviewItem">
+                            <Border Style="{StaticResource CardStyle}" Padding="16">
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Heading}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                                        <Label Grid.Column="1" Text="{Binding StatusText}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource TextMuted}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsAnswered}" Value="True">
+                                                    <Setter Property="TextColor" Value="#E63946" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsCorrect}" Value="True">
+                                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Grid>
+                                    <Label Text="{Binding Prompt}" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                    <Label Text="{Binding YourAnswerText}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+                                    <Label Text="{Binding CorrectAnswerText}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                                    <Label Text="{Binding Explanation}" FontSize="13" TextColor="{StaticResource TextDark}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+            <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="16" BackgroundColor="Transparent">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Preview and official results" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                    <Label Text="Mock scores and correct answers are withheld until administrator release. This offline sample mock has not been submitted, so it is not in the admin release queue." FontSize="13" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Return to home" Command="{Binding ReturnToDashboardCommand}" />
+            <Label Text="BassMi Exam is an independent study tool and is not affiliated with or endorsed by JAMB." FontSize="12" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

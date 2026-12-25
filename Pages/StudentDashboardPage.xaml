@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             xmlns:services="clr-namespace:BassMi_Exam.Services"
+             x:Class="BassMi_Exam.Pages.StudentDashboardPage"
+             x:DataType="pageModels:StudentDashboardPageModel"
+             Title="Home"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource LightBackground}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,16,20,24" Spacing="20" MaximumWidthRequest="760" HorizontalOptions="Center">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Image Source="logo.svg" WidthRequest="48" HeightRequest="48" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                        <Label Text="BassMi Exam" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Text="STUDENT" FontSize="11" CharacterSpacing="1" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                    <Grid Grid.Column="2" WidthRequest="42" HeightRequest="42" VerticalOptions="Center" HorizontalOptions="End">
+                        <Border BackgroundColor="#E6F4ED" Stroke="#D5EDE1" StrokeThickness="1" StrokeShape="RoundRectangle 21" IsVisible="{Binding ShowAvatarInitial}">
+                            <Label Text="{Binding AvatarInitial}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Border>
+                        <Image Source="{Binding AvatarImageUrl}" Aspect="AspectFill" WidthRequest="42" HeightRequest="42" IsVisible="{Binding HasAvatar}" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Image.Clip>
+                                <EllipseGeometry Center="21,21" RadiusX="21" RadiusY="21" />
+                            </Image.Clip>
+                        </Image>
+                    </Grid>
+                </Grid>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding GreetingName, StringFormat='Hello, {0} 👋'}" Style="{StaticResource Title1}" TextColor="{StaticResource TextDark}" />
+                    <Label Text="Ready for your next study session?" TextColor="{StaticResource TextMuted}" />
+                    <Label Text="{Binding ProfileStatus}" FontSize="12" TextColor="#A33A2B" LineBreakMode="WordWrap" />
+                    <Label Text="{Binding QuestionBankStatus}" FontSize="12" TextColor="{StaticResource Primary}" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+
+                <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" Padding="20">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Label Text="YOUR STUDY SPACE" FontSize="11" CharacterSpacing="1" FontAttributes="Bold" TextColor="#D8F2E6" />
+                            <Label Text="A little practice goes a long way." FontSize="20" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="Practice one subject at a time, or try the combined sample mock." FontSize="13" TextColor="White" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" BackgroundColor="#247E61" StrokeThickness="0" Padding="12,10" VerticalOptions="Center">
+                            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                <Label Text="{Binding QuestionCount}" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="Center" />
+                                <Label Text="SAMPLES" FontSize="10" CharacterSpacing="0.6" TextColor="#D8F2E6" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <Label Text="Your subjects" Style="{StaticResource Title2}" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding SubjectCountText}" FontSize="12" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                </Grid>
+                <Label Text="{Binding SubjectStatus}" FontSize="12" TextColor="{StaticResource TextMuted}" LineBreakMode="WordWrap" />
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding ActiveSubjects}">
+                    <BindableLayout.EmptyView>
+                        <Border Style="{StaticResource CardStyle}" Padding="16">
+                            <Label Text="No active subjects are available yet." FontSize="14" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                        </Border>
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="services:SubjectInfo">
+                            <Border Style="{StaticResource CardStyle}" Padding="14">
+                                <Grid ColumnDefinitions="46,*,Auto" ColumnSpacing="10">
+                                    <Border BackgroundColor="#E6F4ED" WidthRequest="42" HeightRequest="42" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                                        <Label Text="{Binding Code}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                        <Label Text="{Binding QuestionCountText}" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="ACTIVE" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Button Text="Choose subject combination" Command="{Binding ChooseSubjectCombinationCommand}" Style="{StaticResource SecondaryButton}" />
+                <Label Text="{Binding SubjectCombinationText}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+
+                <Border BackgroundColor="#FFF8E6" Stroke="#F4D887" StrokeThickness="1" Padding="16">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Text="✦" FontSize="22" TextColor="#A56A00" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label Text="PRACTICE OR COMBINED MOCK" FontSize="11" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="#8A5B00" />
+                            <Label Text="Practice any subject independently, or choose your own three-subject combination for the combined sample mock. The suggested combination is editable; confirm official course requirements before your real exam." FontSize="13" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Button Text="{Binding StartButtonText}" Command="{Binding StartPreviewCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                <Button Text="Available online exams" Command="{Binding OpenAvailableExamsCommand}" BackgroundColor="#F5B800" TextColor="#111827" />
+                <Button Text="View recent results" Command="{Binding OpenHistoryCommand}" Style="{StaticResource SecondaryButton}" />
+                <Label Text="Combined sample mock · 2-hour timer · local sample score only" FontSize="12" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*" Padding="6,6,6,10" ColumnSpacing="2" BackgroundColor="White">
+            <VerticalStackLayout Spacing="2" Padding="4,6" HorizontalOptions="Center">
+                <Label Text="⌂" FontSize="22" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                <Label Text="Home" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="4,6" HorizontalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenPracticeCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Label Text="✓" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                <Label Text="Practice" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="2" Spacing="2" Padding="4,6" HorizontalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenHistoryCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Label Text="◷" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                <Label Text="History" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="3" Spacing="2" Padding="4,6" HorizontalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenNotificationsCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Label Text="♢" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                <Label Text="Notifications" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="4" Spacing="2" Padding="4,6" HorizontalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenProfileCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Label Text="○" FontSize="21" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                <Label Text="Profile" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

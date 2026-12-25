@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.SavedQuestionsPage"
+             x:DataType="pageModels:SavedQuestionsPageModel"
+             Title="Saved questions"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource LightBackground}">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,16,18,8">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="0,0,0,14">
+            <Button Text="‹" Clicked="OnBackClicked" BackgroundColor="White" TextColor="{StaticResource TextDark}" WidthRequest="44" HeightRequest="44" Padding="0" CornerRadius="22" />
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="Saved questions" FontSize="25" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                <Label Text="Released questions available offline" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+        </Grid>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Questions}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="No saved questions yet. Connect to the internet, open Notifications, and sync the released question bank." FontSize="14" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Padding="24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardStyle}" Padding="16" Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Subject}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                                <Label Grid.Column="1" Text="{Binding ReleaseDate}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            </Grid>
+                            <Label Text="{Binding Prompt}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+                            <Label Text="{Binding OptionsText}" FontSize="13" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <VerticalStackLayout Grid.Row="2" Spacing="4" Padding="0,8,0,2">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+            <Label Text="{Binding StatusMessage}" FontSize="12" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             xmlns:models="clr-namespace:BassMi_Exam.Models"
+             x:Class="BassMi_Exam.Pages.MockExamPage"
+             x:Name="ExamPage"
+             x:DataType="pageModels:FullMockExamPageModel"
+             Title="Sample assessment"
+             BackgroundColor="{StaticResource LightBackground}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Center">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Image Source="logo.svg" WidthRequest="42" HeightRequest="42" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                        <Label Text="BassMi Exam" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Text="{Binding AssessmentModeText}" FontSize="10" CharacterSpacing="0.8" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="2" BackgroundColor="#E6F4ED" StrokeThickness="0" Padding="12,8" VerticalOptions="Center">
+                        <VerticalStackLayout Spacing="1" HorizontalOptions="Center">
+                            <Label Text="{Binding TimerCaption}" FontSize="9" CharacterSpacing="0.5" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding TimerText}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding ProgressText}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                    <Label Grid.Column="1" Text="{Binding Progress, StringFormat='{0:P0}'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                </Grid>
+                <ProgressBar Progress="{Binding Progress}" ProgressColor="{StaticResource Primary}" />
+
+                <FlexLayout IsVisible="{Binding IsSubjectTabsVisible}" BindableLayout.ItemsSource="{Binding SubjectTabs}" Wrap="Wrap" JustifyContent="Start" AlignItems="Start">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:SubjectSectionTab">
+                            <Border BackgroundColor="{Binding FillColor}" Stroke="{Binding OutlineColor}" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="14,9" Margin="0,0,8,6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectSubjectCommand, Source={RelativeSource AncestorType={x:Type pageModels:FullMockExamPageModel}}, x:DataType=pageModels:FullMockExamPageModel}" CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Label}" FontSize="13" FontAttributes="Bold" TextColor="{Binding TextColor}" VerticalTextAlignment="Center" />
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+
+                <Border Style="{StaticResource CardStyle}" Padding="20">
+                    <VerticalStackLayout Spacing="14">
+                        <Border BackgroundColor="#E6F4ED" StrokeThickness="0" Padding="10,5" HorizontalOptions="Start">
+                            <Label Text="{Binding CurrentQuestion.Subject}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        </Border>
+                        <Label Text="{Binding CurrentQuestion.Prompt}" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Label Text="Choose one answer." FontSize="13" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding AnswerOptions}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:DemoAnswerOption">
+                            <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12" BackgroundColor="White" MinimumHeightRequest="60">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectAnswerCommand, Source={RelativeSource AncestorType={x:Type pageModels:FullMockExamPageModel}}, x:DataType=pageModels:FullMockExamPageModel}" CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#E6F4ED" />
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Grid ColumnDefinitions="36,*" ColumnSpacing="12">
+                                    <Border WidthRequest="34" HeightRequest="34" Padding="0" StrokeThickness="0" StrokeShape="RoundRectangle 11" BackgroundColor="#F1F4F6" VerticalOptions="Center">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label Text="{Binding Letter}" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="TextColor" Value="White" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Border>
+                                    <Label Grid.Column="1" Text="{Binding Text}" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardStyle}" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding PaletteTitle}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                            <Label Grid.Column="1" Text="Tap a number to jump" FontSize="11" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="7">
+                            <HorizontalStackLayout Spacing="5">
+                                <Ellipse WidthRequest="10" HeightRequest="10" Fill="{StaticResource Primary}" VerticalOptions="Center" />
+                                <Label Text="Current" FontSize="11" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                <Ellipse WidthRequest="10" HeightRequest="10" Fill="#A8D8C0" VerticalOptions="Center" />
+                                <Label Text="Answered" FontSize="11" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Grid.Row="1" Spacing="5">
+                                <Ellipse WidthRequest="10" HeightRequest="10" Fill="White" Stroke="#E5E7EB" VerticalOptions="Center" />
+                                <Label Text="Unanswered" FontSize="11" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                                <Ellipse WidthRequest="10" HeightRequest="10" Fill="#FFF2D8" Stroke="#D89B16" VerticalOptions="Center" />
+                                <Label Text="Flagged" FontSize="11" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <FlexLayout BindableLayout.ItemsSource="{Binding QuestionPalette}" Wrap="Wrap" JustifyContent="Start" AlignItems="Start">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:QuestionPaletteItem">
+                                    <Border WidthRequest="52" HeightRequest="48" Margin="3" Padding="0" BackgroundColor="{Binding FillColor}" Stroke="{Binding OutlineColor}" StrokeThickness="1" StrokeShape="RoundRectangle 11" SemanticProperties.Description="{Binding AccessibilityLabel}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding NavigateToQuestionCommand, Source={RelativeSource AncestorType={x:Type pageModels:FullMockExamPageModel}}, x:DataType=pageModels:FullMockExamPageModel}" CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Grid RowDefinitions="*,Auto" Padding="2,2,2,1">
+                                            <Label Text="{Binding QuestionNumber}" FontSize="13" FontAttributes="Bold" TextColor="{Binding TextColor}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                            <Label Grid.Row="1" Text="{Binding Marker}" FontSize="9" FontAttributes="Bold" TextColor="{Binding TextColor}" HorizontalTextAlignment="Center" LineHeight="0.8" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+
+                        <Label Text="{Binding AnswerStatusText}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Button Text="{Binding ReviewUnansweredText}" Command="{Binding GoToFirstUnansweredCommand}" IsVisible="{Binding HasUnansweredQuestions}" Style="{StaticResource SecondaryButton}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="{Binding FlagButtonText}" Command="{Binding ToggleFlagCommand}" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
+                <Label Text="Preview only. This local sample is not an official or proctored UTME examination." FontSize="12" TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" Padding="16,10" ColumnDefinitions="*,*,*" ColumnSpacing="8" BackgroundColor="White">
+            <Button Text="Previous" Command="{Binding PreviousCommand}" IsEnabled="{Binding CanGoPrevious}" Style="{StaticResource SecondaryButton}" FontSize="14" Padding="8,8" />
+            <Button Grid.Column="1" Text="Next" Command="{Binding NextCommand}" IsEnabled="{Binding CanGoNext}" Style="{StaticResource SecondaryButton}" FontSize="14" Padding="8,8" />
+            <Button Grid.Column="2" Text="Submit" Command="{Binding SubmitCommand}" BackgroundColor="{StaticResource Primary}" FontSize="14" Padding="8,8" />
+        </Grid>
+    </Grid>
+</ContentPage>

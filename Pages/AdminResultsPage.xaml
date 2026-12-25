@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             xmlns:models="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.AdminResultsPage"
+             x:DataType="pageModels:AdminResultsPageModel"
+             Title="Results"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="15" MaximumWidthRequest="760" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Results review" FontSize="28" FontAttributes="Bold" TextColor="#111827" />
+                <Label Text="Inspect submitted scores and subject breakdowns. Students see results only while released." FontSize="14" TextColor="#6B7280" />
+            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="13">
+                    <VerticalStackLayout Spacing="2"><Label Text="PENDING" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding PendingCount}" FontSize="23" FontAttributes="Bold" TextColor="#8A5B00" /></VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="13">
+                    <VerticalStackLayout Spacing="2"><Label Text="RELEASED" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding ReleasedCount}" FontSize="23" FontAttributes="Bold" TextColor="#0F6B4C" /></VerticalStackLayout>
+                </Border>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <SearchBar Placeholder="Search student, exam, or course" Text="{Binding SearchText}" BackgroundColor="White" />
+                <Button Grid.Column="1" Text="Refresh" Command="{Binding LoadCommand}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" />
+            </Grid>
+            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Results}">
+                <BindableLayout.EmptyView>
+                    <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="18">
+                        <Label Text="No submitted online exam results yet." FontSize="14" TextColor="#6B7280" HorizontalTextAlignment="Center" />
+                    </Border>
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:AdminExamResultItem">
+                        <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="15">
+                            <VerticalStackLayout Spacing="7">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                    <CheckBox IsChecked="{Binding IsSelected}" Color="#0F6B4C" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="{Binding StudentName}" FontSize="16" FontAttributes="Bold" TextColor="#111827" />
+                                        <Label Text="{Binding SummaryText}" FontSize="11" TextColor="#6B7280" LineBreakMode="WordWrap" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="{Binding StatusText}" FontSize="10" FontAttributes="Bold" TextColor="#0F6B4C" VerticalOptions="Center" />
+                                </Grid>
+                                <Label Text="{Binding ExamTitle}" FontSize="14" FontAttributes="Bold" TextColor="#111827" />
+                                <Label Text="{Binding ScoreText}" FontSize="14" FontAttributes="Bold" TextColor="#0F6B4C" />
+                                <Label Text="{Binding BreakdownText}" FontSize="12" TextColor="#374151" LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Release selected pending" Command="{Binding ReleaseSelectedCommand}" BackgroundColor="#0F6B4C" TextColor="White" CornerRadius="14" />
+                <Button Grid.Column="1" Text="Withdraw selected release" Command="{Binding UnreleaseSelectedCommand}" BackgroundColor="#FEF2F2" TextColor="#B91C1C" CornerRadius="14" />
+            </Grid>
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#6B7280" LineBreakMode="WordWrap" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0F6B4C" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

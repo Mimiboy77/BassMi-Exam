@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.StudentNotificationsPage"
+             x:DataType="pageModels:StudentNotificationsPageModel"
+             Title="Notifications"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource LightBackground}">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="18,16,18,8">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Padding="0,0,0,12">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="Notifications" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                <Label Text="Results releases and study updates" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="Mark all read" Command="{Binding MarkAllReadCommand}" BackgroundColor="#DDF2E8" TextColor="{StaticResource Primary}" FontSize="12" Padding="12,8" VerticalOptions="Center" />
+        </Grid>
+
+        <Border Grid.Row="1" BackgroundColor="White" Stroke="#E7EBEF" StrokeThickness="1" Padding="12,10" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <VerticalStackLayout Spacing="3">
+                    <Label Text="Question bank" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                    <Label Text="{Binding OfflineBankSummary}" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+                <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                    <Button Text="Saved" Clicked="OnSavedQuestionsClicked" BackgroundColor="#E6F4ED" TextColor="{StaticResource Primary}" Padding="10,7" />
+                    <Button Text="Sync" Command="{Binding SyncQuestionsCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" Padding="12,7" />
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Notifications}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24" Spacing="10" VerticalOptions="Center" HorizontalOptions="Center">
+                    <Label Text="♢" FontSize="42" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                    <Label Text="You're all caught up" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource TextDark}" HorizontalTextAlignment="Center" />
+                    <Label Text="Question releases and account updates will appear here." FontSize="14" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardStyle}" Padding="14" Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="42,*,Auto" ColumnSpacing="12">
+                            <Border WidthRequest="40" HeightRequest="40" BackgroundColor="#E6F4ED" StrokeThickness="0" StrokeShape="RoundRectangle 12" VerticalOptions="Start">
+                                <Label Text="{Binding Icon}" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{Binding Title}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                <Label Text="{Binding Message}" FontSize="13" TextColor="{StaticResource TextMuted}" LineBreakMode="WordWrap" />
+                                <Label Text="{Binding TimeLabel}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="{Binding UnreadDot}" FontSize="11" TextColor="{StaticResource Primary}" VerticalOptions="Start" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="4" Padding="0,4,0,2">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+            <Label Text="{Binding UnreadSummary}" FontSize="11" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding StatusMessage}" FontSize="11" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
+            <Grid ColumnDefinitions="*,*,*,*,*" Padding="4,8" BackgroundColor="White">
+                <Label Text="⌂&#10;Home" FontSize="11" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnHomeClicked" /></Label.GestureRecognizers></Label>
+                <Label Grid.Column="1" Text="✓&#10;Practice" FontSize="11" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                <Label Grid.Column="2" Text="◷&#10;History" FontSize="11" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnHistoryClicked" /></Label.GestureRecognizers></Label>
+                <Label Grid.Column="3" Text="♢&#10;Notifications" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                <Label Grid.Column="4" Text="○&#10;Profile" FontSize="11" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnProfileClicked" /></Label.GestureRecognizers></Label>
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

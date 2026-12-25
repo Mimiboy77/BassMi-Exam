@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.AdminReportsPage"
+             x:DataType="pageModels:AdminReportsPageModel"
+             Title="Reports"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Reports and analytics" FontSize="27" FontAttributes="Bold" TextColor="#111827" />
+                    <Label Text="Live summary from the Supabase exam and question bank." FontSize="14" TextColor="#6B7280" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Refresh" Command="{Binding LoadCommand}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14"><VerticalStackLayout Spacing="3"><Label Text="TOTAL USERS" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding TotalUsersText}" FontSize="24" FontAttributes="Bold" TextColor="#0F6B4C" /></VerticalStackLayout></Border>
+                <Border Grid.Column="1" BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14"><VerticalStackLayout Spacing="3"><Label Text="ACTIVE STUDENTS" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding ActiveStudentsText}" FontSize="24" FontAttributes="Bold" TextColor="#0F6B4C" /></VerticalStackLayout></Border>
+                <Border Grid.Row="1" BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14"><VerticalStackLayout Spacing="3"><Label Text="RELEASED QUESTION BANK" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding QuestionBankText}" FontSize="24" FontAttributes="Bold" TextColor="#0F6B4C" /></VerticalStackLayout></Border>
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14"><VerticalStackLayout Spacing="3"><Label Text="COMPLETED EXAMS" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding CompletedExamsText}" FontSize="24" FontAttributes="Bold" TextColor="#0F6B4C" /></VerticalStackLayout></Border>
+                <Border Grid.Row="2" BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14"><VerticalStackLayout Spacing="3"><Label Text="RESULTS PENDING" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding PendingResultsText}" FontSize="24" FontAttributes="Bold" TextColor="#A56A00" /></VerticalStackLayout></Border>
+                <Border Grid.Row="2" Grid.Column="1" BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14"><VerticalStackLayout Spacing="3"><Label Text="AVERAGE RELEASED SCORE" FontSize="10" FontAttributes="Bold" TextColor="#6B7280" /><Label Text="{Binding AverageScoreText}" FontSize="24" FontAttributes="Bold" TextColor="#0F6B4C" /></VerticalStackLayout></Border>
+            </Grid>
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Subjects by released question count" FontSize="18" FontAttributes="Bold" TextColor="#111827" />
+                    <VerticalStackLayout Spacing="5" BindableLayout.ItemsSource="{Binding TopSubjects}">
+                        <BindableLayout.EmptyView><Label Text="No released questions to report yet." FontSize="13" TextColor="#6B7280" /></BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate><DataTemplate x:DataType="x:String"><Label Text="{Binding .}" FontSize="13" TextColor="#374151" /></DataTemplate></BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Most frequently missed questions" FontSize="18" FontAttributes="Bold" TextColor="#111827" />
+                    <VerticalStackLayout Spacing="7" BindableLayout.ItemsSource="{Binding MostFailedQuestions}">
+                        <BindableLayout.EmptyView><Label Text="No released result data is available yet." FontSize="13" TextColor="#6B7280" /></BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate><DataTemplate x:DataType="x:String"><Label Text="{Binding .}" FontSize="13" TextColor="#374151" LineBreakMode="WordWrap" /></DataTemplate></BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#B91C1C" LineBreakMode="WordWrap" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0F6B4C" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BassMi_Exam.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:BassMi_Exam.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarForegroundColor="{StaticResource Primary}"
+    Shell.TabBarTitleColor="{StaticResource Primary}"
+    Shell.TabBarUnselectedColor="{StaticResource TextMuted}"
+    Title="BassMi Exam">
+
+    <ShellContent
+        Title="Welcome"
+        ContentTemplate="{DataTemplate pages:LoginPage}"
+        Route="login" />
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate pages:StudentDashboardPage}"
+        Route="student" />
+
+    <TabBar x:Name="AdminTabBar" Route="AdminShell" IsVisible="False">
+        <ShellContent Title="Dashboard" Icon="{StaticResource AdminDashboardTabIcon}" Route="AdminDashboard" ContentTemplate="{DataTemplate pages:RoleAccessPage}" />
+        <ShellContent Title="Users" Icon="{StaticResource AdminUsersTabIcon}" Route="AdminUsers" ContentTemplate="{DataTemplate pages:AdminUsersPage}" />
+        <ShellContent Title="Questions" Icon="{StaticResource AdminQuestionsTabIcon}" Route="AdminQuestions" ContentTemplate="{DataTemplate pages:AdminQuestionsPage}" />
+        <ShellContent Title="Exams" Icon="{StaticResource AdminExamsTabIcon}" Route="AdminExams" ContentTemplate="{DataTemplate pages:AdminExamsPage}" />
+        <ShellContent Title="More" Icon="{StaticResource AdminMoreTabIcon}" Route="AdminMore" ContentTemplate="{DataTemplate pages:AdminMorePage}" />
+    </TabBar>
+
+</Shell>

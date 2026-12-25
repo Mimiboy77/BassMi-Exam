@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             xmlns:models="clr-namespace:BassMi_Exam.Services"
+             x:Class="BassMi_Exam.Pages.AdminUsersPage"
+             x:DataType="pageModels:AdminUsersPageModel"
+             Title="Users"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Manage users" FontSize="28" FontAttributes="Bold" TextColor="#111827" />
+                <Label Text="Search accounts, create teachers, and control student access." FontSize="15" TextColor="#6B7280" />
+            </VerticalStackLayout>
+            <SearchBar Placeholder="Search by name, email or role" Text="{Binding SearchText}" BackgroundColor="White" />
+
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Create teacher" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+                    <Label Text="Each teacher is assigned exactly one active subject. A temporary password is generated and shown once." FontSize="13" TextColor="#6B7280" />
+                    <Entry Placeholder="Teacher full name" Text="{Binding TeacherName}" />
+                    <Entry Placeholder="Teacher email" Text="{Binding TeacherEmail}" Keyboard="Email" />
+                    <Label Text="Assign one active subject" FontSize="12" FontAttributes="Bold" TextColor="#6B7280" />
+                    <Border BackgroundColor="#F4F7F5" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="10,2" IsVisible="{Binding HasActiveSubjects}">
+                        <Picker Title="Choose a subject" ItemsSource="{Binding Subjects}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedSubject}" />
+                    </Border>
+                    <Label Text="{Binding SubjectAvailabilityText}" FontSize="12" TextColor="#6B7280" />
+                    <Button Text="Manage subjects" Command="{Binding OpenSubjectManagementCommand}" Style="{StaticResource SecondaryButton}" />
+                    <Button Text="Create teacher account" Command="{Binding CreateTeacherCommand}" Style="{StaticResource GoldButton}" CornerRadius="14" IsEnabled="{Binding HasActiveSubjects}" />
+                    <Border IsVisible="{Binding HasTemporaryPassword}" BackgroundColor="#FFF8E1" Stroke="#F5B800" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="14">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="One-time temporary password" FontSize="13" FontAttributes="Bold" TextColor="#111827" />
+                            <Label Text="{Binding TemporaryPassword}" FontSize="18" FontAttributes="Bold" TextColor="#0B4A35" />
+                            <Button Text="Copy password" Command="{Binding CopyTemporaryPasswordCommand}" Style="{StaticResource SecondaryButton}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Accounts" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+            <CollectionView ItemsSource="{Binding Users}" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeShape="RoundRectangle 18" Padding="20">
+                        <Label Text="{Binding UsersEmptyMessage}" TextColor="#6B7280" HorizontalTextAlignment="Center" />
+                    </Border>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:AdminUserInfo">
+                        <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="16" Margin="0,0,0,10">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="{Binding DisplayName}" FontSize="17" FontAttributes="Bold" TextColor="#111827" />
+                                        <Label Text="{Binding Email}" FontSize="13" TextColor="#6B7280" />
+                                        <Label Text="{Binding SubjectText}" FontSize="12" TextColor="#0F6B4C" IsVisible="{Binding HasSubject}" />
+                                        <Label Text="{Binding CourseText}" FontSize="12" TextColor="#6B7280" IsVisible="{Binding IsStudent}" />
+                                        <Label Text="{Binding AttemptsText}" FontSize="11" TextColor="#6B7280" IsVisible="{Binding IsStudent}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="4">
+                                        <Label Text="{Binding Role}" FontSize="12" FontAttributes="Bold" TextColor="#0F6B4C" HorizontalTextAlignment="End" />
+                                        <Label Text="{Binding StatusText}" FontSize="12" TextColor="#6B7280" HorizontalTextAlignment="End" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="7">
+                                    <Button Text="Activate / suspend" Command="{Binding ToggleUserStatusCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminUsersPageModel}}, x:DataType=pageModels:AdminUsersPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding CanManage}" Style="{StaticResource SecondaryButton}" MinimumHeightRequest="42" Padding="12,6" />
+                                    <Button Grid.Column="1" Text="Reset password" Command="{Binding ResetStudentPasswordCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminUsersPageModel}}, x:DataType=pageModels:AdminUsersPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding IsStudent}" BackgroundColor="#F5B800" TextColor="#111827" CornerRadius="14" MinimumHeightRequest="42" Padding="12,6" />
+                                    <Button Grid.Row="1" Text="Assign course" Command="{Binding AssignCourseCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminUsersPageModel}}, x:DataType=pageModels:AdminUsersPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding IsStudent}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" MinimumHeightRequest="42" Padding="12,6" />
+                                    <Button Grid.Row="1" Grid.Column="1" Text="Promote to admin" Command="{Binding PromoteAdminCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminUsersPageModel}}, x:DataType=pageModels:AdminUsersPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding CanPromoteAdmin}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" MinimumHeightRequest="42" Padding="12,6" />
+                                    <Button Grid.Row="2" Text="Demote admin" Command="{Binding DemoteAdminCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminUsersPageModel}}, x:DataType=pageModels:AdminUsersPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding CanDemoteAdmin}" BackgroundColor="#FEF2F2" TextColor="#B91C1C" CornerRadius="14" MinimumHeightRequest="42" Padding="12,6" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#111827" LineBreakMode="WordWrap" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0F6B4C" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

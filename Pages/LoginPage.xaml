@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.LoginPage"
+             x:DataType="pageModels:LoginPageModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource LightBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="28,36" Spacing="22" MaximumWidthRequest="520" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Image Source="logo.svg" WidthRequest="96" HeightRequest="96" SemanticProperties.Description="BassMi Exam open book logo" />
+                <Label Text="BassMi Exam" FontSize="30" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                <Label Text="Prepare for UTME, anywhere." FontSize="16" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource CardStyle}" Padding="22">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Welcome back" Style="{StaticResource Title2}" IsVisible="{Binding IsLoginMode}" />
+                    <Label Text="Create your student account" Style="{StaticResource Title2}" IsVisible="{Binding IsRegisterMode}" />
+                    <Label Text="Reset your password" Style="{StaticResource Title2}" IsVisible="{Binding IsForgotMode}" />
+                    <Label Text="Sign in with your account. Teacher accounts are created by an administrator." FontSize="13" TextColor="{StaticResource TextMuted}" IsVisible="{Binding IsLoginMode}" />
+                    <Label Text="Student registration only. Your role is assigned securely by the system." FontSize="13" TextColor="{StaticResource TextMuted}" IsVisible="{Binding IsRegisterMode}" />
+
+                    <Entry Placeholder="Full name" Text="{Binding DisplayName}" IsVisible="{Binding IsRegisterMode}" />
+                    <Entry Placeholder="Email address" Text="{Binding Email}" Keyboard="Email" TextTransform="Lowercase" />
+                    <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" IsVisible="{Binding IsLoginMode}" />
+                    <Entry Placeholder="Password (at least 10 characters)" Text="{Binding Password}" IsPassword="True" IsVisible="{Binding IsRegisterMode}" />
+                    <Entry Placeholder="Confirm password" Text="{Binding ConfirmPassword}" IsPassword="True" IsVisible="{Binding IsRegisterMode}" />
+
+                    <Button Text="Sign in" Command="{Binding SignInCommand}" IsVisible="{Binding IsLoginMode}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                    <Button Text="Create student account" Command="{Binding CreateAccountCommand}" IsVisible="{Binding IsRegisterMode}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                    <Button Text="Send reset link" Command="{Binding SendPasswordResetCommand}" IsVisible="{Binding IsForgotMode}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+                    <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+
+                    <Button Text="Forgot password?" Command="{Binding ShowForgotPasswordCommand}" IsVisible="{Binding IsLoginMode}" Style="{StaticResource SecondaryButton}" />
+                    <Button Text="New student? Create an account" Command="{Binding ShowRegisterCommand}" IsVisible="{Binding IsLoginMode}" Style="{StaticResource SecondaryButton}" />
+                    <Button Text="Back to sign in" Command="{Binding ShowLoginCommand}" IsVisible="{Binding IsRegisterMode}" Style="{StaticResource SecondaryButton}" />
+                    <Button Text="Back to sign in" Command="{Binding ShowLoginCommand}" IsVisible="{Binding IsForgotMode}" Style="{StaticResource SecondaryButton}" />
+                    <Button Text="Continue with offline preview" Command="{Binding TryOfflinePreviewCommand}" Style="{StaticResource GoldButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="BassMi Exam is an independent study tool and is not affiliated with or endorsed by JAMB." FontSize="12" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             xmlns:services="clr-namespace:BassMi_Exam.Services"
+             x:Class="BassMi_Exam.Pages.AdminSettingsPage"
+             x:DataType="pageModels:AdminSettingsPageModel"
+             Title="Settings"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="System settings" FontSize="28" FontAttributes="Bold" TextColor="#111827" />
+                <Label Text="Configure app defaults and manage course subject requirements." FontSize="14" TextColor="#6B7280" />
+            </VerticalStackLayout>
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                <VerticalStackLayout Spacing="11">
+                    <Label Text="Exam defaults" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+                    <Entry Placeholder="App name" Text="{Binding AppName}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry Placeholder="Pass mark (%)" Keyboard="Numeric" Text="{Binding PassMark}" />
+                        <Entry Grid.Column="1" Placeholder="Duration (minutes)" Keyboard="Numeric" Text="{Binding DefaultDurationMinutes}" />
+                    </Grid>
+                    <Entry Placeholder="Maximum attempts" Keyboard="Numeric" Text="{Binding MaxAttempts}" />
+                    <Label Text="Defaults affect new exams; existing exam-specific settings remain unchanged." FontSize="12" TextColor="#6B7280" />
+                    <Button Text="Save exam defaults" Command="{Binding SaveRulesCommand}" BackgroundColor="#F5B800" TextColor="#111827" CornerRadius="14" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                <VerticalStackLayout Spacing="11">
+                    <Label Text="Add a course" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+                    <Entry Placeholder="Course name (e.g. Medicine)" Text="{Binding NewCourseName}" />
+                    <Editor Placeholder="Description (optional)" Text="{Binding NewCourseDescription}" AutoSize="TextChanges" MinimumHeightRequest="60" />
+                    <Button Text="Create course" Command="{Binding CreateCourseCommand}" BackgroundColor="#F5B800" TextColor="#111827" CornerRadius="14" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                <VerticalStackLayout Spacing="11">
+                    <Label Text="Course subject combinations" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+                    <Picker Title="Select a course" ItemsSource="{Binding Courses}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedCourse}" />
+                    <VerticalStackLayout Spacing="7" BindableLayout.ItemsSource="{Binding CourseSubjects}">
+                        <BindableLayout.EmptyView>
+                            <Label Text="Select a course to configure required subjects." FontSize="13" TextColor="#6B7280" />
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="pageModels:CourseSubjectOption">
+                                <Border BackgroundColor="#F8FAF9" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                        <CheckBox IsChecked="{Binding IsSelected}" Color="#0F6B4C" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="#111827" VerticalOptions="Center" />
+                                        <Label Grid.Column="2" Text="{Binding QuestionCountText}" FontSize="10" TextColor="#6B7280" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button Text="Save required subjects" Command="{Binding SaveCourseSubjectsCommand}" BackgroundColor="#0F6B4C" TextColor="White" CornerRadius="14" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Courses" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Courses}">
+                <BindableLayout.EmptyView>
+                    <Label Text="No courses configured yet." FontSize="13" TextColor="#6B7280" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="services:CourseInfo">
+                        <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Name}" FontSize="15" FontAttributes="Bold" TextColor="#111827" />
+                                    <Label Text="{Binding Description}" FontSize="12" TextColor="#6B7280" />
+                                    <Label Text="{Binding StatusText}" FontSize="11" TextColor="#0F6B4C" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="{Binding ToggleText}" Command="{Binding ToggleCourseActiveCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminSettingsPageModel}}, x:DataType=pageModels:AdminSettingsPageModel}" CommandParameter="{Binding .}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="12" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#6B7280" LineBreakMode="WordWrap" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0F6B4C" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

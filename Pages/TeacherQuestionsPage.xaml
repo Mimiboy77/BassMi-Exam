@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.TeacherQuestionsPage"
+             x:DataType="pageModels:TeacherQuestionsPageModel"
+             Title="Teacher workspace"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Teacher workspace" FontSize="28" FontAttributes="Bold" TextColor="#111827" />
+                <Label Text="Submit questions for your assigned subject. Admin approval and release are required before students can see them." FontSize="14" TextColor="#6B7280" LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="#0B4A35" StrokeThickness="0" StrokeShape="RoundRectangle 22" Padding="18">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="ASSIGNED SUBJECT" FontSize="11" CharacterSpacing="0.7" FontAttributes="Bold" TextColor="#D6F4E6" />
+                    <Label Text="{Binding SubjectName}" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Submit a question" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+                    <Editor Placeholder="Question text" Text="{Binding Prompt}" AutoSize="TextChanges" MinimumHeightRequest="90" />
+                    <Entry Placeholder="Option A" Text="{Binding OptionA}" />
+                    <Entry Placeholder="Option B" Text="{Binding OptionB}" />
+                    <Entry Placeholder="Option C" Text="{Binding OptionC}" />
+                    <Entry Placeholder="Option D" Text="{Binding OptionD}" />
+                    <Picker Title="Select the correct answer" ItemsSource="{Binding AnswerLabels}" SelectedIndex="{Binding CorrectAnswerIndex}" />
+                    <Editor Placeholder="Explanation (optional)" Text="{Binding Explanation}" AutoSize="TextChanges" MinimumHeightRequest="70" />
+                    <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#6B7280" LineBreakMode="WordWrap" />
+                    <Button Text="Submit for admin review" Command="{Binding SubmitQuestionCommand}" BackgroundColor="#F5B800" TextColor="#111827" CornerRadius="14" IsEnabled="{Binding IsNotBusy}" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0F6B4C" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Your submissions" FontSize="20" FontAttributes="Bold" TextColor="#111827" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Refresh" Command="{Binding LoadCommand}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" />
+            </Grid>
+            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Questions}">
+                <BindableLayout.EmptyView>
+                    <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                        <Label Text="You have not submitted any questions yet." FontSize="14" TextColor="#6B7280" HorizontalTextAlignment="Center" />
+                    </Border>
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="pageModels:TeacherQuestionItem">
+                        <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding StatusText}" FontSize="12" FontAttributes="Bold" TextColor="#0F6B4C" />
+                                    <Label Grid.Column="1" Text="{Binding CreatedAt, StringFormat='{0:MMM d, yyyy}'}" FontSize="11" TextColor="#6B7280" />
+                                </Grid>
+                                <Label Text="{Binding Prompt}" FontSize="15" FontAttributes="Bold" TextColor="#111827" LineBreakMode="WordWrap" />
+                                <Label Text="{Binding ReviewNote}" IsVisible="{Binding HasReviewNote}" FontSize="13" TextColor="#B91C1C" LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Button Text="Sign out" Command="{Binding SignOutCommand}" BackgroundColor="#FEF2F2" TextColor="#B91C1C" CornerRadius="14" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

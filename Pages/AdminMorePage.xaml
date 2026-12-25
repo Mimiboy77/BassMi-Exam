@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.AdminMorePage"
+             x:DataType="pageModels:AdminMorePageModel"
+             Title="More"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="14" MaximumWidthRequest="720" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="More admin tools" FontSize="28" FontAttributes="Bold" TextColor="#111827" />
+                <Label Text="Manage the rest of your administrator workspace." FontSize="15" TextColor="#6B7280" />
+            </VerticalStackLayout>
+            <Button Text="Manage subjects" ImageSource="{StaticResource AdminSubjectsIcon}" ContentLayout="Left,14" Command="{Binding OpenSubjectsCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Review and release results" ImageSource="{StaticResource AdminResultsIcon}" ContentLayout="Left,14" Command="{Binding OpenResultsCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Announcements" ImageSource="{StaticResource AdminAnnouncementsIcon}" ContentLayout="Left,14" Command="{Binding OpenNotificationsCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="My admin profile" ImageSource="{StaticResource AdminProfileIcon}" ContentLayout="Left,14" Command="{Binding OpenProfileCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Settings" ImageSource="{StaticResource AdminSettingsIcon}" ContentLayout="Left,14" Command="{Binding OpenSettingsCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Reports" ImageSource="{StaticResource AdminReportsIcon}" ContentLayout="Left,14" Command="{Binding OpenReportsCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Sign out" Command="{Binding SignOutCommand}" BackgroundColor="#FEF2F2" TextColor="#B91C1C" CornerRadius="14" />
+            <Label Text="Announcements are saved to students' in-app notification inboxes for sync when they reconnect. Reports count released results only." FontSize="13" TextColor="#6B7280" LineBreakMode="WordWrap" />
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#111827" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

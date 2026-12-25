@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:BassMi_Exam.PageModels"
+             x:Class="BassMi_Exam.Pages.AdminExamsPage"
+             x:DataType="pageModels:AdminExamsPageModel"
+             Title="Exams"
+             BackgroundColor="#F4F7F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,28" Spacing="16" MaximumWidthRequest="760" HorizontalOptions="Center">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Exams and mocks" FontSize="28" FontAttributes="Bold" TextColor="#111827" />
+                <Label Text="Create scheduled exams, select released questions by subject, and control publication." FontSize="14" TextColor="#6B7280" />
+            </VerticalStackLayout>
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                <VerticalStackLayout Spacing="11">
+                    <Label Text="{Binding FormTitle}" FontSize="20" FontAttributes="Bold" TextColor="#111827" />
+                    <Entry Placeholder="Exam title" Text="{Binding Title}" />
+                    <Editor Placeholder="Description and instructions" Text="{Binding Description}" AutoSize="TextChanges" MinimumHeightRequest="64" />
+                    <Entry Placeholder="Configured course name (leave blank for all students)" Text="{Binding CourseName}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry Placeholder="Duration (minutes)" Keyboard="Numeric" Text="{Binding DurationMinutes}" />
+                        <Entry Grid.Column="1" Placeholder="Total marks" Keyboard="Numeric" Text="{Binding TotalMarks}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry Placeholder="Pass mark (%)" Keyboard="Numeric" Text="{Binding PassMark}" />
+                        <Entry Grid.Column="1" Placeholder="Maximum attempts" Keyboard="Numeric" Text="{Binding MaxAttempts}" />
+                    </Grid>
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding HasSchedule}" Color="#0F6B4C" />
+                        <Label Text="Set exam start and end window" VerticalOptions="Center" TextColor="#111827" />
+                    </HorizontalStackLayout>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" IsVisible="{Binding HasSchedule}">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Starts" FontSize="12" TextColor="#6B7280" />
+                            <DatePicker Date="{Binding StartsOn}" />
+                            <TimePicker Time="{Binding StartsAtTime}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="Ends" FontSize="12" TextColor="#6B7280" />
+                            <DatePicker Date="{Binding EndsOn}" />
+                            <TimePicker Time="{Binding EndsAtTime}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Label Text="Subject plan · the publisher selects the requested number of released questions automatically." FontSize="13" FontAttributes="Bold" TextColor="#374151" />
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding SubjectOptions}">
+                        <BindableLayout.EmptyView>
+                            <Label Text="Create or activate subjects before creating an exam." FontSize="12" TextColor="#6B7280" />
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="pageModels:ExamSubjectOption">
+                                <Border BackgroundColor="#F8FAF9" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="10">
+                                    <Grid ColumnDefinitions="Auto,*,100" ColumnSpacing="8">
+                                        <CheckBox IsChecked="{Binding IsSelected}" Color="#0F6B4C" VerticalOptions="Center" />
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="#111827" />
+                                            <Label Text="{Binding AvailabilityText}" FontSize="11" TextColor="#6B7280" />
+                                        </VerticalStackLayout>
+                                        <Entry Grid.Column="2" Text="{Binding QuestionCount}" Keyboard="Numeric" Placeholder="Count" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Text="{Binding PlannedQuestionCount, StringFormat='Total questions: {0}'}" FontSize="12" TextColor="#0F6B4C" />
+                    <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#6B7280" LineBreakMode="WordWrap" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Text="{Binding SaveButtonText}" Command="{Binding SaveExamCommand}" BackgroundColor="#F5B800" TextColor="#111827" CornerRadius="14" IsEnabled="{Binding IsNotBusy}" />
+                        <Button Grid.Column="1" Text="New draft" Command="{Binding NewExamCommand}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" />
+                    </Grid>
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0F6B4C" />
+                </VerticalStackLayout>
+            </Border>
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Exam catalogue" FontSize="20" FontAttributes="Bold" TextColor="#111827" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Refresh" Command="{Binding LoadCommand}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="14" />
+            </Grid>
+            <SearchBar Placeholder="Search exams, course, or status" Text="{Binding SearchText}" BackgroundColor="White" />
+            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Exams}">
+                <BindableLayout.EmptyView>
+                    <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                        <Label Text="No exams yet. Create a draft above." FontSize="14" TextColor="#6B7280" HorizontalTextAlignment="Center" />
+                    </Border>
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="pageModels:AdminExamItem">
+                        <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 20" Padding="16">
+                            <VerticalStackLayout Spacing="9">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Title}" FontSize="17" FontAttributes="Bold" TextColor="#111827" />
+                                    <Label Grid.Column="1" Text="{Binding StatusText}" FontSize="12" FontAttributes="Bold" TextColor="#0F6B4C" />
+                                </Grid>
+                                <Label Text="{Binding DetailsText}" FontSize="12" TextColor="#6B7280" />
+                                <Label Text="{Binding ScheduleText}" FontSize="12" TextColor="#6B7280" />
+                                <Label Text="{Binding Description}" IsVisible="{Binding HasDescription}" FontSize="12" TextColor="#374151" LineBreakMode="WordWrap" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Button Text="Edit" Command="{Binding EditExamCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminExamsPageModel}}, x:DataType=pageModels:AdminExamsPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding CanEdit}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="12" />
+                                    <Button Text="Publish" Command="{Binding PublishExamCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminExamsPageModel}}, x:DataType=pageModels:AdminExamsPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding CanPublish}" BackgroundColor="#F5B800" TextColor="#111827" CornerRadius="12" />
+                                    <Button Text="Unpublish" Command="{Binding UnpublishExamCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminExamsPageModel}}, x:DataType=pageModels:AdminExamsPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding CanUnpublish}" BackgroundColor="White" TextColor="#0F6B4C" CornerRadius="12" />
+                                    <Button Text="Close" Command="{Binding CloseExamCommand, Source={RelativeSource AncestorType={x:Type pageModels:AdminExamsPageModel}}, x:DataType=pageModels:AdminExamsPageModel}" CommandParameter="{Binding .}" IsVisible="{Binding CanClose}" BackgroundColor="#FEF2F2" TextColor="#B91C1C" CornerRadius="12" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
